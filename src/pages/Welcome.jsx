@@ -33,6 +33,7 @@ export default function Welcome() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
+          <div className="hero-planner">{day?.status === 200 && <DayStrip day={day.body} compact />}</div>
           <div className="hero-planner">{day?.status === 200 && <DayStrip day={day.body} />}</div>
         </div>
       </section>
