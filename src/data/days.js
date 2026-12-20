@@ -1,6 +1,7 @@
 // Days and times on the planner, all in India time. The backend writes every time on the complex's own clock (India
-// time) ending in Z: a slot typed as 14:00 is sent as 14:00Z and shown as 14:00. Only the computer's own clock
-// (Date.now(), real UTC) needs turning into India time, to know today's date at the complex.
+// time) ending in Z: a slot typed as 14:00 is sent as 14:00Z and shown as 14:00, and the moments things happen (the
+// end of a hold) are shown as written too. Only the computer's own clock (Date.now(), real UTC) needs turning into
+// India time, to know today's date at the complex.
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** The calendar date (YYYY-MM-DD) of an instant. */
@@ -12,12 +13,18 @@ export const addDays = (date, n) => dateOf(Date.parse(`${date}T00:00:00Z`) + n *
 /** India keeps one offset all year: UTC+05:30. */
 const INDIA = (5 * 60 + 30) * 60000;
 
+/** The date (YYYY-MM-DD) of a time the API wrote. */
+export const dayOf = (iso) => (iso ? iso.slice(0, 10) : '');
+
 /** The next Saturday after the computer's real time (ms), counted from today's date in India (the day clubs play). */
 export function nextSaturday(ms) {
   const today = dateOf(ms + INDIA);
   const day = new Date(`${today}T00:00:00Z`).getUTCDay();
   return addDays(today, ((6 - day + 7) % 7) || 7);
 }
+
+/** The day of the week of a date, e.g. "Saturday". */
+export const weekday = (date) => WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()];
 
 /** "Saturday 3 October" */
 export function longDate(date) {
