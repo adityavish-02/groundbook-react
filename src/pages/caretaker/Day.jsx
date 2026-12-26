@@ -84,7 +84,7 @@ export default function Day() {
               <div><p className="eyebrow">Booking</p><h2 className="drawer-title">{selected}</h2></div>
               <button type="button" className="icon-btn" ref={closeButton} onClick={() => setSelected(null)} aria-label="Close"><Icon name="x" /></button>
             </header>
-            <BookingCard key={selected} id={selected} />
+              <BookingCard key={selected} id={selected} actions />
           </aside>
         </div>
       )}
